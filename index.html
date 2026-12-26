@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173653">
+<meta name="description" content="İRİS MARMARA OSGB (Yetki Belgesi: OSGB-1700) Bozüyük / Bilecik merkezli kurumsal İş Sağlığı ve Güvenliği hizmetleri ve iletişim merkezi.">
+<title>İRİS MARMARA OSGB | Yetki Belgesi: OSGB-1700</title>
+<style>
+:root{
+  --navy:#173653;
+  --navy2:#214e70;
+  --iris:#147a96;
+  --teal:#16866f;
+  --ink:#1c3041;
+  --muted:#5c7080;
+  --line:#dde6ee;
+  --bg:#f3f6f8;
+  --white:#ffffff;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;overflow-x:hidden;padding-bottom:68px}
+a{text-decoration:none;-webkit-tap-highlight-color:transparent}
+img,svg{max-width:100%;height:auto}
+.container{width:100%;max-width:1120px;margin:0 auto;padding:0 14px}
+
+/* Topbar */
+.topbar{background:#0f2438;color:#d6e3ee;font-size:11.5px}
+.topbar-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:8px 0}
+.tb-left,.tb-right{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.tb-pill{background:rgba(22,134,111,.25);border:1px solid rgba(166,226,212,.35);color:#a6e2d4;padding:2px 8px;border-radius:999px;font-weight:700;font-size:10.5px;white-space:nowrap}
+.topbar a{color:#fff;font-weight:700;white-space:nowrap}
+
+/* Navbar */
+.nav{position:sticky;top:0;z-index:80;background:rgba(255,255,255,.98);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;padding:6px 0}
+.logo-link{display:flex;align-items:center;line-height:0;min-width:0;flex:0 1 auto}
+.logo-svg{height:44px;width:auto;max-width:210px;display:block}
+.nav-links{display:flex;align-items:center;gap:18px}
+.nav-links a{font-size:13px;font-weight:700;color:var(--navy);white-space:nowrap}
+.nav-links a:hover{color:var(--iris)}
+.nav-actions{display:flex;align-items:center;gap:8px;flex:none}
+.menu-btn{display:none;background:#eef3f7;border:1px solid var(--line);color:var(--navy);border-radius:10px;width:44px;height:44px;font-size:20px;cursor:pointer;line-height:1}
+.mobile-nav{display:none;background:#fff;border-top:1px solid var(--line);padding:10px 14px 16px;box-shadow:0 12px 24px rgba(15,36,56,.1)}
+.mobile-nav.open{display:grid;gap:4px}
+.mobile-nav a{font-size:14px;font-weight:700;color:var(--navy);padding:11px 6px;border-bottom:1px solid #f0f4f7;display:block}
+.mobile-nav a:last-child{border-bottom:0}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 16px;border-radius:11px;font-size:13px;font-weight:700;border:0;cursor:pointer;transition:.18s ease;text-align:center}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:#12705c}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-light{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28)}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,#173653 0%,#1d4b6e 58%,#147a96 100%);color:#fff;padding:38px 0 42px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:320px;height:320px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-110px;top:-120px;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center;position:relative;z-index:1}
+.hero-grid > *{min-width:0}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#d6f5ee}
+.hero h1{font-size:34px;line-height:1.16;margin:14px 0 12px;font-weight:800;word-wrap:break-word}
+.hero p{font-size:14.5px;color:#e1ecf4;max-width:560px;margin:0 0 18px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:8px}
+.hero-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16)}
+.hm-item strong{display:block;font-size:13.5px;color:#fff}
+.hm-item span{font-size:11px;color:#cfe2ee}
+.hero-card{background:#fff;color:var(--ink);border-radius:18px;padding:18px;box-shadow:0 16px 34px rgba(10,30,48,.22)}
+.hero-card h3{margin:0 0 10px;font-size:15.5px;color:var(--navy)}
+.pillar{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.pillar:last-child{border-bottom:0;padding-bottom:0}
+.p-dot{width:26px;height:26px;border-radius:8px;background:#e8f4f2;color:var(--teal);display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}
+.pillar strong{display:block;font-size:13px;color:var(--navy)}
+.pillar span{font-size:12px;color:var(--muted)}
+
+/* Sections */
+section{padding:42px 0}
+.alt-bg{background:#ebf1f5}
+.sec-head{text-align:center;max-width:660px;margin:0 auto 24px}
+.sec-kicker{font-size:11px;letter-spacing:.14em;font-weight:800;color:var(--iris);text-transform:uppercase}
+.sec-head h2{font-size:25px;line-height:1.22;margin:6px 0 8px;color:var(--navy)}
+.sec-head p{font-size:13.5px;color:var(--muted);margin:0}
+
+/* Grids & Cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(23,54,83,.04);min-width:0}
+.ico{width:40px;height:40px;border-radius:12px;background:#e9f4f7;color:var(--iris);display:grid;place-items:center;margin-bottom:12px;font-weight:800;font-size:17px}
+.card h3{margin:0 0 6px;font-size:15.5px;color:var(--navy)}
+.card p{margin:0;font-size:13px;color:var(--muted)}
+.step-num{display:inline-flex;width:28px;height:28px;border-radius:999px;background:var(--navy);color:#fff;font-size:12.5px;font-weight:800;align-items:center;justify-content:center;margin-bottom:10px}
+
+/* Calculator */
+.calc-wrap{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 8px 22px rgba(23,54,83,.05);display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.calc-wrap > *{min-width:0}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:5px}
+.field input,.field select{width:100%;min-height:44px;padding:8px 12px;border:1px solid #cbd7e2;border-radius:10px;font-size:16px;color:var(--ink);background:#fff;appearance:none}
+.result-box{background:linear-gradient(145deg,#173653,#214e70);color:#fff;border-radius:16px;padding:18px}
+.result-box h3{margin:0 0 10px;font-size:15.5px}
+.res-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:12.5px}
+.res-row:last-of-type{border-bottom:0}
+.res-val{font-weight:800;color:#a6e2d4;text-align:right;white-space:nowrap}
+.res-note{font-size:11px;color:#d0dee9;margin:10px 0 14px;line-height:1.45}
+.res-btns{display:grid;gap:8px}
+
+/* Office & Contact */
+.office-card{background:linear-gradient(145deg,#173653,#1f4c6e);color:#fff;border-radius:18px;padding:18px;margin-bottom:14px;display:grid;grid-template-columns:1.2fr .8fr;gap:14px;align-items:center}
+.office-card h3{margin:0 0 6px;font-size:17px;color:#fff}
+.office-card p{margin:0 0 5px;font-size:13px;color:#dce9f2}
+.office-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.c-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.c-top > div{min-width:0}
+.copy-btn{background:#f3f6f8;border:1px solid var(--line);color:var(--navy);border-radius:8px;padding:6px 9px;font-size:11px;font-weight:700;cursor:pointer;flex:none;white-space:nowrap}
+.c-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
+.c-btn{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 4px;border-radius:10px;font-size:12px;font-weight:700;background:#f0f4f7;color:#24445c;text-align:center;white-space:nowrap}
+.c-wa{background:#eaf7f1;color:#16815d}
+.c-mail{background:#edf3f9;color:#285477}
+.mgr-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+
+/* FAQ */
+.faq{max-width:840px;margin:0 auto;display:grid;gap:10px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:#fff;border:0;padding:15px 16px;font-size:13.5px;font-weight:700;color:var(--navy);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.faq-q span{font-size:18px;line-height:1;flex:none;transition:.18s}
+.faq-a{display:none;padding:0 16px 15px;font-size:13px;color:var(--muted)}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .faq-q span{transform:rotate(45deg)}
+
+/* Footer */
+footer{background:#0f2438;color:#d4e2ed;padding:32px 0 22px}
+.foot-grid{display:grid;grid-template-columns:1.2fr 1fr .8fr;gap:18px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.12)}
+.foot-logo-box{background:#fff;padding:7px 10px;border-radius:11px;display:inline-flex;margin-bottom:10px}
+.foot-h{font-size:13px;font-weight:800;color:#fff;margin:0 0 8px}
+.foot-p{font-size:12px;color:#b8ccdc;margin:0 0 5px}
+.foot-links{display:grid;gap:7px}
+.foot-links a,.foot-links button{background:none;border:0;padding:0;text-align:left;color:#b8ccdc;font-size:12.5px;cursor:pointer;font-family:inherit}
+.foot-bottom{text-align:center;font-size:11px;color:#8fa6b9;margin-top:14px}
+
+/* Modal & Toast */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(15,36,56,.62);z-index:100;align-items:center;justify-content:center;padding:16px}
+.modal-bg.open{display:flex}
+.modal{background:#fff;color:var(--ink);max-width:520px;width:100%;border-radius:16px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.modal h3{margin:0 0 10px;color:var(--navy);font-size:16px}
+.modal p{font-size:13px;color:var(--muted);margin:0 0 14px}
+.toast{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);background:#173653;color:#fff;padding:10px 16px;border-radius:10px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:110;white-space:nowrap}
+.toast.show{opacity:1}
+
+/* Floating WA */
+.float-wa{position:fixed;right:14px;bottom:14px;z-index:70;background:#16866f;color:#fff;padding:11px 15px;border-radius:999px;font-size:12.5px;font-weight:800;box-shadow:0 8px 20px rgba(22,134,111,.35)}
+
+/* Tablet */
+@media(max-width:920px){
+  .hero-grid,.calc-wrap,.grid-3,.grid-4,.office-card,.foot-grid{grid-template-columns:1fr 1fr}
+  .office-actions{justify-content:flex-start}
+}
+
+/* Mobil */
+@media(max-width:720px){
+  .container{padding:0 12px}
+  .topbar-in{justify-content:center;text-align:center}
+  .tb-left,.tb-right{justify-content:center}
+  .nav-links,.nav-actions .btn{display:none}
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center}
+  .logo-svg{height:38px;max-width:190px}
+  .hero{padding:26px 0 30px}
+  .hero h1{font-size:24px}
+  .hero p{font-size:13.5px}
+  .hero-cta{display:grid;grid-template-columns:1fr}
+  .hero-cta .btn{width:100%}
+  .hero-meta{grid-template-columns:1fr 1fr;gap:8px}
+  .hero-grid,.calc-wrap,.grid-3,.grid-4,.grid-2,.form-grid,.office-card,.foot-grid{grid-template-columns:1fr}
+  section{padding:30px 0}
+  .sec-head h2{font-size:21px}
+  .calc-wrap{padding:14px}
+  .office-actions{display:grid;grid-template-columns:1fr;width:100%}
+  .office-actions .btn{width:100%}
+  .mgr-grid{grid-template-columns:1fr}
+}
+
+/* Çok dar ekranlar (360px ve altı) */
+@media(max-width:380px){
+  .c-actions{grid-template-columns:1fr}
+  .c-btn{width:100%}
+  .hero-meta{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container topbar-in">
+    <div class="tb-left">
+      <span class="tb-pill">Yetki Belgesi: OSGB-1700</span>
+      <span>Bozüyük / Bilecik · 08:30 – 17:30</span>
+    </div>
+    <div class="tb-right">
+      <a href="tel:+902283130313" target="_top">☎ 0228 313 03 13</a>
+      <a href="tel:+905057771123" target="_top">☎ 0505 777 11 23</a>
+    </div>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="container nav-in">
+    <a href="#top" class="logo-link" aria-label="İRİS MARMARA OSGB">
+      <svg class="logo-svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="İRİS MARMARA OSGB">
+        <g fill="#147a96">
+          <rect x="74" y="2" width="6" height="8"/><rect x="74" y="13" width="6" height="8"/><rect x="74" y="24" width="6" height="6"/>
+          <rect x="74" y="82" width="6" height="6"/><rect x="74" y="91" width="6" height="8"/><rect x="74" y="102" width="6" height="8"/>
+          <rect x="2" y="53" width="8" height="6"/><rect x="13" y="53" width="8" height="6"/><rect x="24" y="53" width="6" height="6"/>
+          <rect x="124" y="53" width="8" height="6"/><rect x="135" y="53" width="8" height="6"/><rect x="146" y="53" width="8" height="6"/><rect x="157" y="53" width="8" height="6"/>
+          <rect x="308" y="53" width="8" height="6"/><rect x="319" y="53" width="8" height="6"/><rect x="330" y="53" width="8" height="6"/><rect x="341" y="53" width="8" height="6"/>
+        </g>
+        <path d="M31 56 C44 26, 110 26, 123 56 C110 86, 44 86, 31 56 Z" fill="#147a96"/>
+        <circle cx="77" cy="56" r="21" fill="#ffffff"/>
+        <circle cx="77" cy="56" r="19" fill="#147a96"/>
+        <g stroke="#ffffff" stroke-width="1.4" opacity="0.9">
+          <line x1="77" y1="37" x2="77" y2="75"/><line x1="58" y1="56" x2="96" y2="56"/>
+          <line x1="63.5" y1="42.5" x2="90.5" y2="69.5"/><line x1="90.5" y1="42.5" x2="63.5" y2="69.5"/>
+          <line x1="69" y1="39" x2="85" y2="73"/><line x1="85" y1="39" x2="69" y2="73"/>
+          <line x1="60" y1="48" x2="94" y2="64"/><line x1="94" y1="48" x2="60" y2="64"/>
+        </g>
+        <circle cx="77" cy="56" r="8" fill="#111111"/>
+        <text x="236" y="45" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="44" font-weight="900" letter-spacing="4" fill="#147a96">İRİS</text>
+        <text x="236" y="61" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="800" letter-spacing="5" fill="#147a96">MARMARA</text>
+        <text x="236" y="88" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="900" letter-spacing="2" fill="#147a96">OSGB</text>
+        <text x="236" y="102" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="9.2" font-weight="700" letter-spacing="0.6" fill="#1c3041">İŞ SAĞLIĞI VE GÜVENLİĞİ</text>
+        <text x="236" y="111" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="9.2" font-weight="700" letter-spacing="0.8" fill="#1c3041">HİZMETLERİ</text>
+      </svg>
+    </a>
+    <nav class="nav-links">
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="#surec">Çalışma Süreci</a>
+      <a href="#hesaplayici">Süre Hesapla</a>
+      <a href="#iletisim">İletişim &amp; Konum</a>
+      <a href="#sss">SSS</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="#hesaplayici" class="btn btn-primary">Hızlı Teklif Al</a>
+      <button class="menu-btn" type="button" aria-label="Menüyü Aç" onclick="toggleMenu()">☰</button>
+    </div>
+  </div>
+  <div id="mobileNav" class="mobile-nav">
+    <a href="#hizmetler" onclick="toggleMenu()">Hizmetler</a>
+    <a href="#surec" onclick="toggleMenu()">Çalışma Süreci</a>
+    <a href="#hesaplayici" onclick="toggleMenu()">6331 Süre Hesapla &amp; Teklif</a>
+    <a href="#iletisim" onclick="toggleMenu()">İletişim &amp; Konum</a>
+    <a href="#sss" onclick="toggleMenu()">Sık Sorulan Sorular</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badges">
+          <span class="badge">YETKİ BELGESİ: OSGB-1700</span>
+          <span class="badge">GÜVENLİ ÇALIŞMA · SAĞLIKLI GELECEK</span>
+        </div>
+        <h1>İş Yeriniz İçin Yetkili ve Kapsamlı İSG Çözümleri</h1>
+        <p>İRİS MARMARA OSGB olarak; Bozüyük / Bilecik merkezli ekibimizle iş güvenliği uzmanlığı, iş yeri hekimliği, İSG-KATİP danışmanlığı, risk değerlendirmesi ve eğitim süreçlerini tek merkezden yönetiyoruz.</p>
+        <div class="hero-cta">
+          <a href="#hesaplayici" class="btn btn-primary">Süre Hesapla &amp; Teklif Al</a>
+          <a href="https://wa.me/905422945824" target="_blank" rel="noopener" class="btn btn-light">WhatsApp Destek</a>
+          <a href="https://share.google/HhTihahyigrGoK9bu" target="_blank" rel="noopener" class="btn btn-ghost">Konumu Gör</a>
+        </div>
+        <div class="hero-meta">
+          <div class="hm-item"><strong>OSGB-1700</strong><span>Resmi Yetki Belgesi</span></div>
+          <div class="hm-item"><strong>08:30 – 17:30</strong><span>Hafta İçi Hizmet</span></div>
+          <div class="hm-item"><strong>Bozüyük / Bilecik</strong><span>Merkez Ofis &amp; Saha</span></div>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <h3>Tek Merkezden Kurumsal İSG</h3>
+        <div class="pillar"><div class="p-dot">✓</div><div><strong>İş Güvenliği Uzmanlığı</strong><span>Tehlike sınıfına uygun saha denetimi ve raporlama</span></div></div>
+        <div class="pillar"><div class="p-dot">✓</div><div><strong>İş Yeri Hekimliği</strong><span>İşe giriş ve periyodik sağlık gözetimi</span></div></div>
+        <div class="pillar"><div class="p-dot">✓</div><div><strong>İSG-KATİP Danışmanlığı</strong><span>Sözleşme, atama ve mevzuat takibi</span></div></div>
+        <div class="pillar"><div class="p-dot">✓</div><div><strong>Eğitim &amp; Tatbikatlar</strong><span>Çalışan eğitimleri ve acil durum planları</span></div></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="hizmetler">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Hizmetlerimiz</div>
+        <h2>6331 Sayılı Kanuna Uygun İSG Hizmetleri</h2>
+        <p>İş yerinizin tehlike sınıfına ve çalışan sayısına göre planlanan, denetime hazır kurumsal çözümler.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><div class="ico">🛡</div><h3>İş Güvenliği Uzmanlığı</h3><p>Tehlike sınıfına uygun uzman görevlendirmesi, saha gözetimleri, önleyici tedbirler ve onaylı defter takibi.</p></div>
+        <div class="card"><div class="ico">🩺</div><h3>İş Yeri Hekimliği</h3><p>İşe giriş ve periyodik sağlık muayeneleri, sağlık gözetimi ve çalışma ortamı hijyen değerlendirmeleri.</p></div>
+        <div class="card"><div class="ico">✚</div><h3>Diğer Sağlık Personeli (DSP)</h3><p>Çok tehlikeli iş yerlerinde sağlık hizmetlerinin yürütülmesi, kayıt ve takip desteği.</p></div>
+        <div class="card"><div class="ico">📋</div><h3>İSG-KATİP Danışmanlığı</h3><p>Görevlendirme onayları, süre güncellemeleri, sözleşme takibi ve yasal bildirim danışmanlığı.</p></div>
+        <div class="card"><div class="ico">⚠</div><h3>Risk Değerlendirmesi &amp; Acil Durum</h3><p>İş yerine özel risk analizi, önlem planı ve acil durum eylem planlarının hazırlanması.</p></div>
+        <div class="card"><div class="ico">🎓</div><h3>İSG Eğitimleri &amp; Tatbikatlar</h3><p>Temel İSG eğitimleri, işe başlama bilgilendirmeleri, tahliye ve yangın tatbikat koordinasyonu.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="surec" class="alt-bg">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Nasıl Çalışıyoruz?</div>
+        <h2>4 Adımda İSG Süreç Yönetimi</h2>
+        <p>Başlangıçtan düzenli saha denetimine kadar şeffaf ve planlı ilerleyiş.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card"><div class="step-num">1</div><h3>Analiz</h3><p>Çalışan sayısı ve tehlike sınıfına göre yasal hizmet süresinin belirlenmesi.</p></div>
+        <div class="card"><div class="step-num">2</div><h3>Atama</h3><p>İSG-KATİP üzerinden uzman, hekim ve gerekirse DSP görevlendirmelerinin yapılması.</p></div>
+        <div class="card"><div class="step-num">3</div><h3>Planlama</h3><p>Risk analizi, acil durum planı ve çalışan eğitim takviminin oluşturulması.</p></div>
+        <div class="card"><div class="step-num">4</div><h3>Takip</h3><p>Düzenli saha ziyaretleri, raporlama ve mevzuat uyumluluk kontrolü.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hesaplayici">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Canlı Hesaplama &amp; Teklif</div>
+        <h2>6331 Sayılı Kanun İSG Süre Hesaplayıcı</h2>
+        <p>Bilgilerinizi girerek yaklaşık aylık süreleri hesaplayın; sonucu tek tıkla WhatsApp veya E-posta üzerinden teklif talebine dönüştürün.</p>
+      </div>
+      <div class="calc-wrap">
+        <div class="form-grid">
+          <div class="field">
+            <label for="fFirma">Firma Adı</label>
+            <input id="fFirma" type="text" placeholder="Örn: Marmara Sanayi A.Ş.">
+          </div>
+          <div class="field">
+            <label for="fKonum">İl / İlçe</label>
+            <input id="fKonum" type="text" placeholder="Örn: Bozüyük / Bilecik" value="Bozüyük / Bilecik">
+          </div>
+          <div class="field">
+            <label for="fCalisan">Çalışan Sayısı</label>
+            <input id="fCalisan" type="number" inputmode="numeric" min="1" value="25" oninput="hesapla()">
+          </div>
+          <div class="field">
+            <label for="fSinif">Tehlike Sınıfı</label>
+            <select id="fSinif" onchange="hesapla()">
+              <option value="az">Az Tehlikeli</option>
+              <option value="tehlikeli" selected>Tehlikeli</option>
+              <option value="cok">Çok Tehlikeli</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="fBirim">Yönlendirilecek Birim</label>
+            <select id="fBirim">
+              <option value="905422945824|burcuemirbulut@irismarmaraosgb.com.tr">Müşteri İlişkileri Yönetimi</option>
+              <option value="905459371839|isg@irismarmaraosgb.com.tr">İSG-KATİP Danışmanlığı</option>
+              <option value="905019480944|cemdurak@irismarmaraosgb.com.tr">Genel Koordinatör</option>
+              <option value="905521726500|muhasebe@irismarmaraosgb.com.tr">Muhasebe Sorumlusu</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-box">
+          <h3>Tahmini Aylık Hizmet Süreleri</h3>
+          <div class="res-row"><span>İş Güvenliği Uzmanı (İGU)</span><span class="res-val" id="resIGU">500 dk (8,3 saat)</span></div>
+          <div class="res-row"><span>İş Yeri Hekimi (İYH)</span><span class="res-val" id="resIYH">250 dk (4,2 saat)</span></div>
+          <div class="res-row"><span>Diğer Sağlık Personeli (DSP)</span><span class="res-val" id="resDSP">Zorunlu değil</span></div>
+          <p class="res-note">Yaklaşık mevzuat katsayılarına göre bilgilendirme amaçlıdır; kesin süreler İSG-KATİP ve NACE kodu üzerinden teyit edilir.</p>
+          <div class="res-btns">
+            <button type="button" class="btn btn-primary" onclick="teklifGonder('wa')">WhatsApp'tan Teklif İste</button>
+            <button type="button" class="btn btn-ghost" onclick="teklifGonder('mail')">E-posta Taslağı Oluştur</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="iletisim" class="alt-bg">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Kurumsal İletişim Merkezi</div>
+        <h2>Merkez Ofis, Birimler ve Şirket Yönetimi</h2>
+        <p>Doğrudan ilgili birimle iletişime geçin veya Bozüyük merkez ofisimizi ziyaret edin.</p>
+      </div>
+
+      <div class="office-card">
+        <div>
+          <h3>Merkez Ofis — Bozüyük / Bilecik</h3>
+          <p><strong>Adres:</strong> 4 Eylül Mah., İsmet İnönü Cad., No: 255/A, Bozüyük / Bilecik</p>
+          <p><strong>Çalışma Saatleri:</strong> Hafta içi 08:30 – 17:30 · <strong>Yetki Belgesi:</strong> OSGB-1700</p>
+        </div>
+        <div class="office-actions">
+          <a class="btn btn-primary" href="https://share.google/HhTihahyigrGoK9bu" target="_blank" rel="noopener">📍 Yol Tarifi Al</a>
+          <a class="btn btn-light" href="tel:+902283130313" target="_top">☎ 0228 313 03 13</a>
+          <a class="btn btn-ghost" href="tel:+905057771123" target="_top">☎ 0505 777 11 23</a>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="c-top">
+            <div><h3>Genel Koordinatör</h3><p>Genel yönetim ve koordinasyon</p></div>
+            <button class="copy-btn" type="button" onclick="kopyala('cemdurak@irismarmaraosgb.com.tr')">Mail Kopyala</button>
+          </div>
+          <div class="c-actions">
+            <a class="c-btn" href="tel:+905019480944" target="_top">☎ Telefon</a>
+            <a class="c-btn c-wa" href="https://wa.me/905019480944" target="_blank" rel="noopener">◉ WhatsApp</a>
+            <a class="c-btn c-mail" href="mailto:cemdurak@irismarmaraosgb.com.tr" target="_top">✉ E-posta</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="c-top">
+            <div><h3>Müşteri İlişkileri Yönetimi</h3><p>Müşteri iletişimi ve hizmet süreçleri</p></div>
+            <button class="copy-btn" type="button" onclick="kopyala('burcuemirbulut@irismarmaraosgb.com.tr')">Mail Kopyala</button>
+          </div>
+          <div class="c-actions">
+            <a class="c-btn" href="tel:+905422945824" target="_top">☎ Telefon</a>
+            <a class="c-btn c-wa" href="https://wa.me/905422945824" target="_blank" rel="noopener">◉ WhatsApp</a>
+            <a class="c-btn c-mail" href="mailto:burcuemirbulut@irismarmaraosgb.com.tr" target="_top">✉ E-posta</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="c-top">
+            <div><h3>Muhasebe Sorumlusu</h3><p>Fatura, ödeme ve cari hesap işlemleri</p></div>
+            <button class="copy-btn" type="button" onclick="kopyala('muhasebe@irismarmaraosgb.com.tr')">Mail Kopyala</button>
+          </div>
+          <div class="c-actions">
+            <a class="c-btn" href="tel:+905521726500" target="_top">☎ Telefon</a>
+            <a class="c-btn c-wa" href="https://wa.me/905521726500" target="_blank" rel="noopener">◉ WhatsApp</a>
+            <a class="c-btn c-mail" href="mailto:muhasebe@irismarmaraosgb.com.tr" target="_top">✉ E-posta</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="c-top">
+            <div><h3>İSG-KATİP Danışmanlığı</h3><p>Görevlendirme ve İSG-KATİP işlemleri</p></div>
+            <button class="copy-btn" type="button" onclick="kopyala('isg@irismarmaraosgb.com.tr')">Mail Kopyala</button>
+          </div>
+          <div class="c-actions">
+            <a class="c-btn" href="tel:+905459371839" target="_top">☎ Telefon</a>
+            <a class="c-btn c-wa" href="https://wa.me/905459371839" target="_blank" rel="noopener">◉ WhatsApp</a>
+            <a class="c-btn c-mail" href="mailto:isg@irismarmaraosgb.com.tr" target="_top">✉ E-posta</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3>Şirket Yöneticileri</h3>
+        <p>Kurumsal yönetim iletişimi</p>
+        <div class="mgr-grid">
+          <a class="c-btn c-mail" href="mailto:kamilpoyraz@irismarmaraosgb.com.tr" target="_top">✉ Kamil Poyraz</a>
+          <a class="c-btn c-mail" href="mailto:sibelpoyraz@irismarmaraosgb.com.tr" target="_top">✉ Sibel Poyraz</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sss">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Merak Edilenler</div>
+        <h2>Sık Sorulan Sorular</h2>
+      </div>
+      <div class="faq">
+        <div class="faq-item open">
+          <button class="faq-q" type="button" onclick="toggleFaq(this)">Teklif almak için hangi bilgiler gereklidir? <span>+</span></button>
+          <div class="faq-a">Firma adı, il/ilçe, çalışan sayısı ve tehlike sınıfını paylaşmanız yeterlidir. Yukarıdaki hesaplayıcı ile tek tıkla WhatsApp veya e-posta teklif talebi oluşturabilirsiniz.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" onclick="toggleFaq(this)">İSG-KATİP görevlendirmeleri için kime ulaşmalıyım? <span>+</span></button>
+          <div class="faq-a">Görevlendirme, sözleşme onayı ve İSG-KATİP süreçleri için doğrudan İSG-KATİP Danışmanlığı birimimizi arayabilir veya WhatsApp üzerinden yazabilirsiniz.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" onclick="toggleFaq(this)">Fatura ve cari hesap işlemleri nasıl yürütülür? <span>+</span></button>
+          <div class="faq-a">Tüm fatura, ödeme ve cari mutabakat taleplerinizi Muhasebe Sorumlusu hattına veya muhasebe@irismarmaraosgb.com.tr adresine iletebilirsiniz.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" onclick="toggleFaq(this)">Merkez ofis çalışma saatleri nedir? <span>+</span></button>
+          <div class="faq-a">Bozüyük / Bilecik merkez ofisimiz hafta içi 08:30 – 17:30 saatleri arasında hizmet vermektedir.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo-box">
+          <svg style="height:36px;width:auto;display:block" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="İRİS MARMARA OSGB">
+            <g fill="#147a96">
+              <rect x="74" y="2" width="6" height="8"/><rect x="74" y="13" width="6" height="8"/><rect x="74" y="24" width="6" height="6"/>
+              <rect x="74" y="82" width="6" height="6"/><rect x="74" y="91" width="6" height="8"/><rect x="74" y="102" width="6" height="8"/>
+              <rect x="2" y="53" width="8" height="6"/><rect x="13" y="53" width="8" height="6"/><rect x="24" y="53" width="6" height="6"/>
+              <rect x="124" y="53" width="8" height="6"/><rect x="135" y="53" width="8" height="6"/><rect x="146" y="53" width="8" height="6"/><rect x="157" y="53" width="8" height="6"/>
+              <rect x="308" y="53" width="8" height="6"/><rect x="319" y="53" width="8" height="6"/><rect x="330" y="53" width="8" height="6"/><rect x="341" y="53" width="8" height="6"/>
+            </g>
+            <path d="M31 56 C44 26, 110 26, 123 56 C110 86, 44 86, 31 56 Z" fill="#147a96"/>
+            <circle cx="77" cy="56" r="21" fill="#ffffff"/>
+            <circle cx="77" cy="56" r="19" fill="#147a96"/>
+            <circle cx="77" cy="56" r="8" fill="#111111"/>
+            <text x="236" y="45" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="44" font-weight="900" letter-spacing="4" fill="#147a96">İRİS</text>
+            <text x="236" y="61" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="800" letter-spacing="5" fill="#147a96">MARMARA</text>
+            <text x="236" y="88" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="900" letter-spacing="2" fill="#147a96">OSGB</text>
+            <text x="236" y="102" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="9.2" font-weight="700" letter-spacing="0.6" fill="#1c3041">İŞ SAĞLIĞI VE GÜVENLİĞİ</text>
+            <text x="236" y="111" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="9.2" font-weight="700" letter-spacing="0.8" fill="#1c3041">HİZMETLERİ</text>
+          </svg>
+        </div>
+        <p class="foot-p">Yetki Belgesi: <strong>OSGB-1700</strong> · Güvenli Çalışma, Sağlıklı Gelecek.</p>
+      </div>
+      <div>
+        <div class="foot-h">Merkez Ofis</div>
+        <p class="foot-p">4 Eylül Mah., İsmet İnönü Cad., No: 255/A, Bozüyük / Bilecik</p>
+        <p class="foot-p">Çalışma Saatleri: 08:30 – 17:30</p>
+        <p class="foot-p">Tel: 0228 313 03 13 / 0505 777 11 23</p>
+      </div>
+      <div>
+        <div class="foot-h">Hızlı Bağlantılar</div>
+        <div class="foot-links">
+          <a href="#hizmetler">Hizmetlerimiz</a>
+          <a href="#hesaplayici">6331 Süre Hesaplayıcı</a>
+          <a href="#iletisim">İletişim Birimleri</a>
+          <button type="button" onclick="openKvkk()">KVKK &amp; Bilgilendirme</button>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">İletişim bilgileri İRİS MARMARA OSGB tarafından sağlanmıştır. Departman ve iletişim bilgileri gerektiğinde güncellenebilir.</div>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/905422945824" target="_blank" rel="noopener">◉ WhatsApp</a>
+
+<div id="kvkkModal" class="modal-bg" onclick="if(event.target===this)closeKvkk()">
+  <div class="modal">
+    <h3>KVKK ve İletişim Bilgilendirmesi</h3>
+    <p>Bu sayfada yer alan süre hesaplayıcı tamamen tarayıcınız üzerinde çalışır ve herhangi bir veritabanına kayıt yapmaz. WhatsApp veya e-posta üzerinden ilettiğiniz bilgiler yalnızca İSG teklif ve hizmet süreçlerinin yürütülmesi amacıyla İRİS MARMARA OSGB (OSGB-1700) tarafından değerlendirilir.</p>
+    <button type="button" class="btn btn-navy" onclick="closeKvkk()">Kapat</button>
+  </div>
+</div>
+
+<div id="toast" class="toast">E-posta adresi kopyalandı</div>
+
+<script>
+function toggleMenu(){
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+function formatSure(dk){
+  if(dk<=0) return 'Zorunlu değil';
+  return dk+' dk ('+(dk/60).toFixed(1).replace('.',',')+' saat)';
+}
+function hesapla(){
+  var n=parseInt(document.getElementById('fCalisan').value,10);
+  if(isNaN(n)||n<1) n=0;
+  var s=document.getElementById('fSinif').value;
+  var igu=0,iyh=0,dsp=0;
+  if(s==='az'){igu=n*10;iyh=n*5;dsp=0;}
+  else if(s==='tehlikeli'){igu=n*20;iyh=n*10;dsp=0;}
+  else{igu=n*40;iyh=n*15;dsp=(n>=10?n*10:0);}
+  document.getElementById('resIGU').textContent=formatSure(igu);
+  document.getElementById('resIYH').textContent=formatSure(iyh);
+  document.getElementById('resDSP').textContent=formatSure(dsp);
+}
+function teklifGonder(kanal){
+  var pair=document.getElementById('fBirim').value.split('|');
+  var num=pair[0], mail=pair[1];
+  var firma=(document.getElementById('fFirma').value||'Belirtilmedi').trim();
+  var konum=(document.getElementById('fKonum').value||'Belirtilmedi').trim();
+  var n=document.getElementById('fCalisan').value||'0';
+  var sEl=document.getElementById('fSinif');
+  var sinif=sEl.options[sEl.selectedIndex].text;
+  var igu=document.getElementById('resIGU').textContent;
+  var iyh=document.getElementById('resIYH').textContent;
+  var dsp=document.getElementById('resDSP').textContent;
+  var msg='Merhaba, İRİS MARMARA OSGB web sitesinden teklif talep ediyorum.\n'
+    +'Firma: '+firma+'\n'
+    +'İl / İlçe: '+konum+'\n'
+    +'Çalışan Sayısı: '+n+'\n'
+    +'Tehlike Sınıfı: '+sinif+'\n'
+    +'Tahmini İGU: '+igu+'\n'
+    +'Tahmini İYH: '+iyh+'\n'
+    +'Tahmini DSP: '+dsp;
+  if(kanal==='wa'){
+    window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank','noopener');
+  } else {
+    window.top.location.href='mailto:'+mail+'?subject='+encodeURIComponent('İSG Teklif Talebi - '+firma)+'&body='+encodeURIComponent(msg);
+  }
+}
+function toggleFaq(btn){
+  btn.parentElement.classList.toggle('open');
+}
+function kopyala(metin){
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(metin).then(showToast);
+  } else {
+    var t=document.createElement('textarea');t.value=metin;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);showToast();
+  }
+}
+function showToast(){
+  var el=document.getElementById('toast');
+  el.classList.add('show');
+  setTimeout(function(){el.classList.remove('show');},2000);
+}
+function openKvkk(){document.getElementById('kvkkModal').classList.add('open');}
+function closeKvkk(){document.getElementById('kvkkModal').classList.remove('open');}
+hesapla();
+</script>
+</body>
+</html>
